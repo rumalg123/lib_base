@@ -292,6 +292,8 @@ void SystemMediaControls::Private::init() {
 	if (!_dbus.connection || _dbus.ownId) {
 		return;
 	}
+
+	const auto instanceHash = Integration::Instance().instanceHash();
 	auto name = QCoreApplication::applicationName().toStdString();
 	if (!name.empty() && name.front() >= '0' && name.front() <= '9') {
 		name.insert(0, "x");
